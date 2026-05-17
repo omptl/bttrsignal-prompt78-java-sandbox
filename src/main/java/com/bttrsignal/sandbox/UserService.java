@@ -28,7 +28,12 @@ public class UserService {
     }
 
     private void validate(CreateUserRequest req) {
-        if (req.email() == null || !req.email().contains("@")) {
+        String email = req.email();
+        if (email == null) {
+            throw new IllegalArgumentException("invalid email");
+        }
+        int atIndex = email.indexOf('@');
+        if (atIndex <= 0 || atIndex == email.length() - 1) {
             throw new IllegalArgumentException("invalid email");
         }
     }
