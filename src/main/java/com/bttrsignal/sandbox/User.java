@@ -10,6 +10,9 @@ public class User {
     private Instant createdAt;
 
     public User(String name, String email) {
+        if (email == null || !email.contains("@")) {
+            throw new IllegalArgumentException("invalid email");
+        }
         this.name = name;
         this.email = email;
         this.status = UserStatus.ACTIVE;
